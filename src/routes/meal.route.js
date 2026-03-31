@@ -1,0 +1,1 @@
+import { Router } from 'express';\nimport mealController from '../controllers/mealController.js';\nimport authMiddleware from '../middlewares/authMiddleware.js';\n\nconst router = Router();\nrouter.use(authMiddleware);\n\nrouter.post('/', mealController.create);\nrouter.get('/', mealController.list);\nrouter.post('/:id/items', mealController.addItems);\n\nexport default router;\n

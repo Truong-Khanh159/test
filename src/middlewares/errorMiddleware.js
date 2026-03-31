@@ -1,0 +1,1 @@
+const errorHandler = (err, req, res, next) => {\n  console.error(err);\n  const status = err.status || 500;\n  res.status(status).json({ message: err.message || 'Internal server error' });\n};\n\nexport default errorHandler;\n

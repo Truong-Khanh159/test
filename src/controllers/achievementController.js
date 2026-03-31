@@ -1,0 +1,1 @@
+import UserAchievement from '../models/userAchievement.js';\n\nclass AchievementController {\n  async list(req, res) {\n    const achievements = await UserAchievement.findAll({ where: { user_id: req.auth.user_id }, order: [['achieved_at', 'DESC']] });\n    res.json(achievements);\n  }\n}\n\nexport default new AchievementController();\n

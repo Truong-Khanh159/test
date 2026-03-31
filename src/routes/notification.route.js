@@ -1,0 +1,1 @@
+import { Router } from 'express';\nimport notificationController from '../controllers/notificationController.js';\nimport authMiddleware from '../middlewares/authMiddleware.js';\n\nconst router = Router();\nrouter.use(authMiddleware);\n\nrouter.get('/', notificationController.list);\n\nexport default router;\n

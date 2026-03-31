@@ -1,0 +1,1 @@
+import { Router } from 'express';\nimport userController from '../controllers/userController.js';\nimport authMiddleware from '../middlewares/authMiddleware.js';\n\nconst router = Router();\nrouter.use(authMiddleware);\n\nrouter.get('/profile', userController.profile);\nrouter.put('/profile', userController.update);\n\nexport default router;\n

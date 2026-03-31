@@ -1,0 +1,1 @@
+import { Router } from 'express';\nimport aiController from '../controllers/aiController.js';\nimport authMiddleware from '../middlewares/authMiddleware.js';\nimport uploadMiddleware from '../middlewares/uploadMiddleware.js';\n\nconst router = Router();\nrouter.use(authMiddleware);\n\nrouter.post('/upload', uploadMiddleware, aiController.upload);\n\nexport default router;\n

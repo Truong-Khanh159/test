@@ -1,0 +1,1 @@
+import Notification from '../models/notification.js';\n\nclass NotificationController {\n  async list(req, res) {\n    const notifications = await Notification.findAll({ where: { user_id: req.auth.user_id }, order: [['created_at', 'DESC']] });\n    res.json(notifications);\n  }\n}\n\nexport default new NotificationController();\n

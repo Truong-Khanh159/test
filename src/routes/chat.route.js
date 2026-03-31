@@ -1,0 +1,1 @@
+import { Router } from 'express';\nimport chatController from '../controllers/chatController.js';\nimport authMiddleware from '../middlewares/authMiddleware.js';\n\nconst router = Router();\nrouter.use(authMiddleware);\n\nrouter.post('/start', chatController.start);\nrouter.get('/', chatController.list);\n\nexport default router;\n

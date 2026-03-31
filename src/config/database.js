@@ -1,0 +1,1 @@
+import dotenv from 'dotenv';\ndotenv.config();\nimport { Sequelize } from 'sequelize';\n\nconst sequelize = new Sequelize(process.env.DB_NAME, process.env.DB_USER, process.env.DB_PASSWORD, {\n  host: process.env.DB_HOST,\n  port: process.env.DB_PORT || 3306,\n  dialect: 'mysql',\n  logging: false,\n});\n\nexport default sequelize;

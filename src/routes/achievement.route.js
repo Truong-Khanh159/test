@@ -1,0 +1,1 @@
+import { Router } from 'express';\nimport achievementController from '../controllers/achievementController.js';\nimport authMiddleware from '../middlewares/authMiddleware.js';\n\nconst router = Router();\nrouter.use(authMiddleware);\n\nrouter.get('/', achievementController.list);\n\nexport default router;\n

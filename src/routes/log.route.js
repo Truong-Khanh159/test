@@ -1,0 +1,1 @@
+import { Router } from 'express';\nimport logController from '../controllers/logController.js';\nimport authMiddleware from '../middlewares/authMiddleware.js';\n\nconst router = Router();\nrouter.use(authMiddleware);\n\nrouter.get('/', logController.list);\nrouter.post('/', logController.create);\n\nexport default router;\n

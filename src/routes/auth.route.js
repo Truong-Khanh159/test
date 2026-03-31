@@ -1,0 +1,1 @@
+import { Router } from 'express';\nimport authController from '../controllers/authController.js';\n\nconst router = Router();\n\nrouter.post('/register', authController.register);\nrouter.post('/login', authController.login);\n\nexport default router;\n
